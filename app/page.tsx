@@ -1,65 +1,131 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import Link from "next/link";
+import { motion } from "framer-motion";
+import Reveal from "./components/motion/Reveal";
+import { fadeUp } from "./lib/motion";
+
+export default function LandingPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <>
+      {/* HERO */}
+      <section className="min-h-[90vh] flex items-center bg-white">
+        <div className="max-w-5xl">
+          <motion.span
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            className="text-sm font-medium text-neutral-500"
+          >
+            Built for modern startup teams
+          </motion.span>
+
+          <motion.h1
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            transition={{ delay: 0.05 }}
+            className="mt-4 text-5xl md:text-7xl font-bold tracking-tight text-neutral-900"
+          >
+            Smarter software
+            <br />
+            spending for startups
+          </motion.h1>
+
+          <motion.p
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            transition={{ delay: 0.15 }}
+            className="mt-6 max-w-2xl text-lg text-neutral-600"
+          >
+            Access exclusive SaaS discounts and credits trusted by founders —
+            without sales calls, contracts, or hidden pricing.
+          </motion.p>
+
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            transition={{ delay: 0.25 }}
+            className="mt-10 flex gap-4"
+          >
+            <Link
+              href="/join"
+              className="h-12 px-7 rounded-md bg-neutral-900 text-white text-sm font-medium hover:bg-neutral-800 transition"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              Get started
+            </Link>
+
+            <Link
+              href="/deals"
+              className="h-12 px-7 rounded-md border border-neutral-300 text-sm text-neutral-700 hover:bg-neutral-50 transition"
             >
-              Learning
-            </a>{" "}
-            center.
+              Browse deals
+            </Link>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* VALUE */}
+      <section className="py-32 bg-neutral-50">
+        <Reveal>
+          <h2 className="text-3xl font-semibold text-neutral-900 mb-4">
+            Designed for speed and clarity
+          </h2>
+          <p className="max-w-xl text-neutral-600">
+            Everything is built to help founders move faster — from instant
+            access to clear pricing and real savings.
           </p>
+        </Reveal>
+
+        <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-10">
+          {[
+            {
+              title: "Instant activation",
+              desc: "No approvals or meetings. Activate perks immediately."
+            },
+            {
+              title: "Founder pricing",
+              desc: "Startup-friendly deals you won’t find on public sites."
+            },
+            {
+              title: "High-quality tools",
+              desc: "Only products we’d actually recommend to our own teams."
+            }
+          ].map((item, i) => (
+            <Reveal key={item.title} delay={i * 0.1}>
+              <div className="bg-white rounded-xl border border-neutral-200 p-6">
+                <h3 className="font-semibold text-neutral-900 mb-2">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-neutral-600">
+                  {item.desc}
+                </p>
+              </div>
+            </Reveal>
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+      </section>
+
+      {/* CTA */}
+      <section className="py-32 bg-white text-center">
+        <Reveal>
+          <h2 className="text-4xl font-bold text-neutral-900 mb-4">
+            Start saving from day one
+          </h2>
+          <p className="max-w-xl mx-auto text-neutral-600 mb-8">
+            Join founders who reduce burn without slowing product velocity.
+          </p>
+
+          <Link
+            href="/join"
+            className="inline-flex items-center h-12 px-8 rounded-md bg-neutral-900 text-white text-sm font-medium hover:bg-neutral-800 transition"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            Join now
+          </Link>
+        </Reveal>
+      </section>
+    </>
   );
 }
